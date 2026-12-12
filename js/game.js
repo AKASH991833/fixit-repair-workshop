@@ -570,6 +570,7 @@
     ctx.closePath();
     ctx.fillStyle = '#2b1a0e'; ctx.fill();
     ctx.restore();
+    U.text(ctx, 'PLAY', W / 2, by + r * 1.42, { size: Math.min(W * 0.030, 16), weight: 700, color: 'rgba(255,228,195,.88)', align: 'center', letter: '3px' });
     if (G.repaired.length > 0) {
       U.text(ctx, G.repaired.length + ' / ' + ORDER.length + ' repaired', W / 2, by + r * 1.9, {
         size: 14, weight: 600, color: 'rgba(255,220,175,.7)', align: 'center'
@@ -731,20 +732,28 @@
 
   /* ---------------- loop ---------------- */
   var last = 0;
+  var lastPlaying = null;
+
   function frame(ts) {
     var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0.016;
     last = ts;
     update(dt);
     draw();
+    if (window.CG) {
+      var playing = (G.mode === 'play' || G.mode === 'celebrate');
+      if (playing !== lastPlaying) { lastPlaying = playing; if (playing) CG.gameplayStart(); else CG.gameplayStop(); }
+    }
     requestAnimationFrame(frame);
   }
 
   /* ---------------- boot ---------------- */
+  if (window.CG) CG.loadingStart();
   load();
   resize();
   A.setMuted(G.muted);
   var boot = document.getElementById('boot');
   if (boot) { boot.classList.add('gone'); setTimeout(function () { if (boot.parentNode) boot.parentNode.removeChild(boot); }, 600); }
+  if (window.CG) CG.loadingStop();
   requestAnimationFrame(frame);
 
   /* ---------------- test hooks ---------------- */
