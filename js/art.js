@@ -34,26 +34,33 @@
       if (a <= 0.02) continue;
       ctx.save();
       ctx.translate(p.x, p.y);
+      /* soft corrosion halo, then a grainier core so it reads as rust, not paint */
+      ctx.save();
+      ctx.scale(1.18, 1.18);
       U.poly(ctx, p.poly);
-      ctx.fillStyle = U.rgba(p.tone > 0.5 ? '#9c5a26' : '#7d4319', 0.94 * a);
+      ctx.fillStyle = U.rgba('#6b3a17', 0.28 * a);
+      ctx.fill();
+      ctx.restore();
+      U.poly(ctx, p.poly);
+      ctx.fillStyle = U.rgba(p.tone > 0.5 ? '#8f5124' : '#74401a', 0.66 * a);
       ctx.fill();
       ctx.save();
       ctx.clip();
-      var g = U.rad(ctx, -p.r * 0.25, -p.r * 0.3, 0, 0, 0, p.r * 1.05, [
-        [0, U.rgba('#c17a3a', 0.55 * a)],
-        [0.6, U.rgba('#7a3f1c', 0.15 * a)],
-        [1, U.rgba('#3f1f0c', 0.55 * a)]
+      var g = U.rad(ctx, -p.r * 0.3, -p.r * 0.35, 0, 0, 0, p.r * 1.1, [
+        [0, U.rgba('#b06a30', 0.55 * a)],
+        [0.55, U.rgba('#6f3a17', 0.10 * a)],
+        [1, U.rgba('#38200e', 0.5 * a)]
       ]);
       ctx.fillStyle = g;
-      ctx.fillRect(-p.r * 1.2, -p.r * 1.2, p.r * 2.4, p.r * 2.4);
+      ctx.fillRect(-p.r * 1.3, -p.r * 1.3, p.r * 2.6, p.r * 2.6);
       ctx.restore();
       /* speckles */
       var rnd = U.rng(p.seed | 0);
-      ctx.fillStyle = U.rgba('#4a2610', 0.5 * a);
-      for (var k = 0; k < 5; k++) {
+      ctx.fillStyle = U.rgba('#3f220f', 0.42 * a);
+      for (var k = 0; k < 9; k++) {
         var ang = rnd() * U.TAU, d = rnd() * p.r * 0.8;
         ctx.beginPath();
-        ctx.arc(Math.cos(ang) * d, Math.sin(ang) * d, 0.8 + rnd() * 1.9, 0, U.TAU);
+        ctx.arc(Math.cos(ang) * d, Math.sin(ang) * d, 0.5 + rnd() * 1.4, 0, U.TAU);
         ctx.fill();
       }
       ctx.restore();

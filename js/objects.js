@@ -88,7 +88,7 @@
     line: 'Rusted solid. It was my grandfather\u2019s.',
     make: function (rng) {
       return {
-        rust: Art.makeRust({ x: -58, y: 0, r: 66, sx: 1.75, sy: 0.16 }, 14, rng, { min: 7, max: 15 }),
+        rust: Art.makeRust({ x: -58, y: 0, r: 66, sx: 1.75, sy: 0.17 }, 22, rng, { min: 5, max: 11 }),
         stages: [{ kind: 'scrub', key: 'rust', region: { x: -50, y: 0, rx: 118, ry: 34 }, need: 0.86 }]
       };
     },
@@ -129,7 +129,10 @@
       ctx.font = 'bold 13px system-ui';
       ctx.fillText('12', -96, 5);
       ctx.restore();
+      ctx.save();
+      U.poly(ctx, pts); ctx.clip();
       Art.drawRust(ctx, d.rust, 1);
+      ctx.restore();
       if (p > 0.35) {
         ctx.save();
         ctx.globalAlpha = (p - 0.35) * 0.7;
@@ -366,7 +369,7 @@
     line: 'Black with tarnish. It used to shine.',
     make: function (rng) {
       return {
-        tarnish: Art.makeRust({ x: 0, y: -12, r: 66, sx: 1.2, sy: 0.9 }, 9, rng, { min: 8, max: 16 }),
+        tarnish: Art.makeRust({ x: 0, y: -12, r: 66, sx: 1.2, sy: 0.9 }, 15, rng, { min: 6, max: 13 }),
         stages: [{ kind: 'polish', key: 'tarnish', region: { x: 0, y: -12, rx: 92, ry: 82 }, need: 0.9 }]
       };
     },
@@ -396,7 +399,15 @@
       ctx.fillStyle = 'rgba(255,255,255,.35)';
       ctx.beginPath(); ctx.ellipse(-26, -14, 12, 46, 0.2, 0, U.TAU); ctx.fill();
       ctx.restore();
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(-74, 54);
+      ctx.bezierCurveTo(-70, -6, -44, -58, 0, -62);
+      ctx.bezierCurveTo(44, -58, 70, -6, 74, 54);
+      ctx.closePath();
+      ctx.clip();
       Art.drawRust(ctx, d.tarnish, 0.88);
+      ctx.restore();
       ctx.restore();
       U.circle(ctx, 0, 74, 9);
       ctx.fillStyle = '#7d5f28'; ctx.fill();
